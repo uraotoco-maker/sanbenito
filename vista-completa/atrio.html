@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Atrio · Librería San Benito</title>
+<style>@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(../vista-fonts/cormorant-garamond-600.woff) format("woff")}@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:700;font-display:swap;src:url(../vista-fonts/cormorant-garamond-700.woff) format("woff")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../vista-fonts/dm-sans-400.woff) format("woff")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url(../vista-fonts/dm-sans-500.woff) format("woff")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:600;font-display:swap;src:url(../vista-fonts/dm-sans-600.woff) format("woff")}</style>
+<style>
+/* Layout: medalla y título, grilla de santos en dos columnas, sección Capilla Santo Cristo en una columna; cada tarjeta abre un panel con foto, reseña corta y "Leer más" */
+:root {
+  --bg: #181213;
+  --surface: #241b1d;
+  --fg: #f1e9e6;
+  --muted: #b4a5a7;
+  --line: #3a2e31;
+  --accent: #e08792;
+  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body);
+  padding-block: 40px 36px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.logo { width: 120px; height: 120px; max-width: 100%; display: block; }
+h1 { font: 700 40px/1.02 var(--display); letter-spacing: 0.01em; margin: 0; text-align: center; text-wrap: balance; }
+.rule { width: 48px; height: 2px; background: var(--accent); border-radius: 2px; }
+ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+ul.obras { grid-template-columns: minmax(0, 1fr); }
+button.card {
+  display: flex; flex-direction: column; min-width: 0; width: 100%; height: 100%; padding: 0; margin: 0;
+  background: var(--surface); color: var(--fg); font: inherit; text-align: inherit; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  transition: border-color .12s ease, transform .12s ease;
+}
+button.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+button.card img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 3%; display: block; max-width: 100%; }
+button.card.obra img { aspect-ratio: 2 / 1; object-position: 50% 50%; }
+button.card.tri img { aspect-ratio: 10 / 9; object-position: 50% 50%; }
+.name { padding: 12px 12px 14px; font: 700 18px/1.15 var(--display); text-align: center; text-wrap: balance; flex: 1; display: grid; place-items: center; gap: 4px; }
+.name .sub { font: 500 12px/1.2 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.sec { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; margin-top: 12px; }
+.sec h2 { font: 700 32px/1.05 var(--display); margin: 0; text-wrap: balance; }
+.sec p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; max-width: 38ch; }
+.social { display: flex; justify-content: center; }
+a.ig {
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--accent); border: 1px solid var(--line); background: var(--surface);
+}
+a.ig:hover { border-color: var(--accent); }
+a.ig svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Panel */
+dialog.saint {
+  width: min(440px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 0; overflow: auto; overscroll-behavior: contain;
+  background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 16px;
+}
+dialog.saint::backdrop { background: rgba(8, 5, 6, 0.78); }
+.sheet { display: flex; flex-direction: column; }
+.sheet img { width: 100%; height: 300px; object-fit: cover; object-position: 50% 2%; display: block; max-width: 100%; }
+.sheet img.wide { height: auto; aspect-ratio: 2 / 1; object-position: 50% 50%; }
+.sheet img.tri { height: auto; aspect-ratio: 10 / 9; object-position: 50% 50%; cursor: zoom-in; }
+.body { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+.body h2 { font: 700 30px/1.05 var(--display); margin: 0; text-wrap: balance; }
+#saint-text { display: flex; flex-direction: column; gap: 12px; }
+.body p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--muted); max-width: 65ch; }
+.parts { display: flex; flex-direction: column; gap: 24px; margin-top: 6px; }
+.part { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.part .zoom-btn { position: relative; display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; border-radius: 10px; }
+.part .zoom-btn img { width: 100%; height: auto; aspect-ratio: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
+.part .zoom-btn .lens {
+  position: absolute; right: 10px; bottom: 10px; width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(24, 18, 19, 0.78); color: var(--fg); display: grid; place-items: center;
+}
+.part .zoom-btn .lens svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+.tri-saint { padding-top: 22px; border-top: 1px solid var(--line); }
+.tri-saint .zoom-btn img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 2%; }
+.tri-saint .full { display: flex; flex-direction: column; gap: 12px; }
+.tri-saint .full[hidden] { display: none; }
+.tri-saint .s-more { align-self: flex-start; margin-top: 4px; padding: 9px 16px; font-size: 14px; }
+.part figcaption { display: flex; flex-direction: column; gap: 6px; }
+.part h3 { font: 700 23px/1.1 var(--display); margin: 0; text-wrap: balance; }
+.body .part p { font-size: 15.5px; line-height: 1.6; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.more {
+  font: 600 15px/1 var(--body); color: var(--accent); background: transparent; cursor: pointer;
+  border: 1px solid var(--accent); border-radius: 999px; padding: 11px 20px;
+}
+.more:hover { background: var(--accent); color: var(--surface); }
+.close {
+  font: 600 15px/1 var(--body); color: var(--fg); background: transparent; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; padding: 11px 20px;
+}
+.close:hover { border-color: var(--accent); }
+.pin {
+  position: absolute; width: 28px; height: 28px; border-radius: 50%; transform: translate(-50%, -50%);
+  background: var(--accent); color: #181213; border: 2px solid #181213;
+  font: 700 14px/1 var(--body); display: grid; place-items: center; pointer-events: none;
+}
+ol.legend { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+ol.legend li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; }
+ol.legend .n {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #181213;
+  font: 700 14px/1 var(--body); display: grid; place-items: center;
+}
+ol.legend b { display: block; font: 700 18px/1.15 var(--display); color: var(--fg); }
+ol.legend span.t { display: block; margin-top: 2px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+/* Ampliar imagen */
+dialog.zoom {
+  width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0;
+  background: #080506; color: var(--fg);
+}
+dialog.zoom[open] { display: flex; flex-direction: column; }
+.zoom-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));
+  padding-top: calc(12px + env(safe-area-inset-top, 0px));
+}
+.zoom-cap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.zoom-cap b { font: 700 20px/1.1 var(--display); }
+.zoom-cap span { font-size: 13px; color: var(--muted); }
+.zoom-stage { flex: 1; min-height: 0; overflow: auto; display: grid; place-items: center; padding: 0 8px 16px; }
+.zoom-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; cursor: zoom-in; border-radius: 6px; }
+.zoom-stage.big { display: block; }
+.zoom-stage.big img { max-width: none; max-height: none; cursor: zoom-out; }
+@media (prefers-reduced-motion: reduce) { button.card { transition: none; } }
+
+.menu { display: flex; flex-direction: column; gap: 14px; }
+a.mi {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none;
+  background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 14px; padding: 20px 20px;
+  transition: border-color .12s ease, transform .12s ease;
+}
+a.mi:hover { border-color: var(--accent); transform: translateY(-2px); }
+a.mi b { font: 700 26px/1.1 var(--display); display: block; }
+a.mi span.d { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+a.mi svg { flex: none; width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+a.back { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; font-size: 15px; padding: 6px 0; }
+a.back:hover { color: var(--accent); }
+a.back svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.soon { text-align: center; color: var(--muted); font-size: 16px; line-height: 1.6; margin: 0; }
+.hours { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.hours h2 { font: 700 28px/1.05 var(--display); margin: 0; }
+.hours h3 { font: 600 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.hours dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; font-size: 15px; line-height: 1.45; }
+.hours dt { color: var(--muted); }
+.hours dd { margin: 0; text-align: right; font-weight: 500; }
+.hours .note { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+a.mail { align-self: flex-start; display: inline-block; text-decoration: none; color: var(--fg); border: 1px solid var(--accent); border-radius: 999px; padding: 11px 18px; font: 600 15px/1 var(--body); max-width: 100%; overflow-wrap: anywhere; }
+a.mail:hover { background: var(--accent); color: #181213; }
+
+/* ===== Computadora (pantallas de 900 px o más). El celular no cambia. ===== */
+@media (min-width: 900px) {
+  body { padding-block: 64px 56px; }
+  main { max-width: 1040px; gap: 40px; }
+  .logo { width: 140px; height: 140px; }
+  h1 { font-size: 56px; }
+  ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  ul.obras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  ul:has(> li:only-child) { grid-template-columns: minmax(0, 1fr); max-width: 560px; width: 100%; margin-inline: auto; }
+  ul.obras button.card img { aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 35%; }
+  .name { font-size: 22px; padding: 16px 16px 18px; }
+  .sec h2 { font-size: 40px; }
+  .sec p { font-size: 17px; max-width: 52ch; }
+  .menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .hours { max-width: 760px; width: 100%; margin-inline: auto; padding: 28px; }
+  dialog.saint { width: min(860px, calc(100% - 64px)); max-height: calc(100% - 64px); }
+  .sheet img { height: 420px; }
+  .body { padding: 28px 34px 30px; gap: 18px; }
+  .body h2 { font-size: 38px; }
+  .body p { font-size: 17px; }
+  .parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 30px; align-items: start; }
+}
+</style>
+
+<style>
+@media (min-width: 900px) {
+  main { max-width: 1120px; gap: 36px; }
+  header { flex-direction: row; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; }
+  header .logo { width: 84px; height: 84px; }
+  header h1 { font-size: 52px; margin: 0; }
+  header .rule { display: none; }
+  .soon { max-width: none; font-size: 18px; }
+  ul.obras { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  ul.obras button.card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; align-items: stretch; text-align: left; border-radius: 22px; height: auto; }
+  ul.obras button.card img { grid-column: 1; grid-row: 1 / 5; width: 100%; height: 400px; min-height: 0; aspect-ratio: auto; object-fit: cover; object-position: 50% 40%; }
+  ul.obras button.card .name { grid-column: 2; grid-row: 2; align-self: end; display: flex; flex-direction: column; gap: 8px; text-align: left; place-items: start; padding: 0 40px 10px; font-size: 38px; line-height: 1.05; flex: none; }
+  ul.obras button.card .name .sub { font-size: 13px; }
+  ul.obras button.card::after { grid-column: 2; grid-row: 3; align-self: start; content: attr(data-short) "\A\A Tocá para ver la obra completa →"; white-space: pre-line; padding: 4px 40px 0; color: var(--muted); font-size: 17px; line-height: 1.65; }
+  ul.obras li:nth-child(even) button.card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  ul.obras li:nth-child(even) button.card img { grid-column: 2; }
+  ul.obras li:nth-child(even) button.card .name, ul.obras li:nth-child(even) button.card::after { grid-column: 1; }
+  .sec h2 { font-size: 42px; }
+  .social { margin-top: 6px; }
+}
+</style>
+<style>/*pc-v8-13*/
+@media (min-width: 900px) {
+  header { position: relative; min-height: 170px; }
+  header .logo { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 170px; height: 170px; }
+  header h1 { padding-inline: 190px; text-align: center; }
+  .social { display: none; }
+  .soon { margin: 0; }
+  ul:has(> li:only-child), ul.obras:has(> li:only-child) { max-width: none; width: 100%; }
+}
+</style>
+<style>html.sb-leaving{visibility:hidden}</style>
+<style>/*columnas-antes*/
+@media (min-width: 900px) {
+  .sec + ul.obras:not(.sola) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .sec + ul.obras:not(.sola) button.card, .sec + ul.obras:not(.sola) li:nth-child(even) button.card { display: flex; flex-direction: column; height: 100%; text-align: center; border-radius: 12px; }
+  .sec + ul.obras:not(.sola) button.card::after { content: none; }
+  .sec + ul.obras:not(.sola) button.card img, .sec + ul.obras:not(.sola) li:nth-child(even) button.card img { grid-column: auto; grid-row: auto; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 35%; }
+  .sec + ul.obras:not(.sola) button.card .name, .sec + ul.obras:not(.sola) li:nth-child(even) button.card .name { grid-column: auto; grid-row: auto; display: grid; place-items: center; gap: 4px; text-align: center; padding: 16px 16px 18px; font-size: 22px; line-height: 1.15; flex: 1; }
+  .sec + ul.obras:not(.sola) button.card .name { align-self: stretch; }
+  .sec + ul.obras:not(.sola) button.card .name .sub { font-size: 12px; }
+}
+</style>
+<style>/*menu-atrio*/
+.pc-only{display:none}
+@media (min-width: 900px) {
+  .pc-only{display:block}
+  html body{padding-top:0}
+  .pc-bar + main{padding-top:36px}
+  .pc-bar{position:sticky;top:0;z-index:30;background:rgba(24,18,19,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+  .pc-bar .in{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 56px;box-sizing:border-box}
+  .pc-bar .brand{display:flex;align-items:center;gap:12px;color:var(--fg);text-decoration:none;font:700 24px/1 var(--display)}
+  .pc-bar .brand img{width:40px;height:40px}
+  .pc-bar ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:30px}
+  .pc-bar li{position:relative}
+  .pc-bar ul a{color:var(--muted);text-decoration:none;font:500 18px/1 var(--body);padding:8px 0;border-bottom:2px solid transparent}
+  .pc-bar ul a:hover{color:var(--fg);border-color:var(--accent)}
+  .pc-bar li>a i{font-style:normal;font-size:11px;margin-left:3px;opacity:.7}
+  .pc-bar .sub{display:none;position:absolute;right:0;top:100%;min-width:270px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.45);flex-direction:column;gap:2px;max-height:calc(100vh - 90px);overflow-y:auto}
+  .pc-bar li.dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
+  .pc-bar .dd:hover .sub,.pc-bar .dd:focus-within .sub,.pc-bar .dd.open .sub{display:flex;animation:sb-abrir .26s cubic-bezier(.2,.8,.2,1) both;transform-origin:top right}
+  .pc-bar .sub a{display:flex;flex-direction:column;gap:3px;padding:8px 12px;border-radius:10px;border-bottom:0;color:var(--fg)}
+  .pc-bar .dd:hover .sub a,.pc-bar .dd:focus-within .sub a,.pc-bar .dd.open .sub a{animation:sb-item .3s cubic-bezier(.2,.8,.2,1) both}
+  .pc-bar .sub a:nth-child(2){animation-delay:.09s!important}
+  .pc-bar .sub a:hover{background:var(--bg)}
+  .pc-bar .sub b{font:700 19px/1.1 var(--display)}
+  .pc-bar .sub span{font:400 13px/1.3 var(--body);color:var(--muted)}
+  @keyframes sb-abrir{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+  @keyframes sb-item{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion: reduce){.pc-bar .sub,.pc-bar .sub a{animation:none!important}}
+</style>
+<style>/*atrio-grande*/
+@media (min-width: 900px) {
+  header { min-height: 190px; }
+  header .logo { width: 170px; height: 170px; }
+  header h1 { font-size: 72px; padding-inline: 200px; }
+  .soon { font-size: 22px; }
+  .sec h2 { font-size: 54px; }
+  ul.obras button.card .name { font-size: 46px; }
+  ul.obras button.card .name .sub { font-size: 15px; }
+  ul.obras button.card::after { font-size: 20px; line-height: 1.6; }
+  .sec + ul.obras:not(.sola) button.card .name, .sec + ul.obras:not(.sola) li:nth-child(even) button.card .name { font-size: 30px; }
+  .sec + ul.obras:not(.sola) button.card .name .sub { font-size: 14px; }
+  .sec + ul.obras.sola button.card .name { font-size: 46px; }
+}
+</style>
+<style>#ver-todo{display:inline-block;text-decoration:none}#ver-todo[hidden]{display:none}</style>
+<style>body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<nav class="pc-only pc-bar" aria-label="Menú del atrio"><div class="in">
+  <span class="brand"><img src="../vista-img/medalla.webp" alt="" width="40" height="40">Atrio</span>
+  <ul>
+    <li class="dd"><a href="#san-benito-atrio" data-open="san-benito-atrio" aria-haspopup="true">Las obras <i aria-hidden="true">▾</i></a>
+      <div class="sub"><a href="#san-benito-atrio" data-open="san-benito-atrio"><b>San Benito</b><span>Bronce, en el atrio</span></a><a href="#anunciacion" data-open="anunciacion"><b>La Anunciación</b><span>Talla en madera de ciprés</span></a></div></li>
+    <li class="dd"><a href="#capiteles-atrio" data-open="capiteles-atrio" aria-haspopup="true">Columnas y ménsulas <i aria-hidden="true">▾</i></a>
+      <div class="sub"><a href="#capiteles-atrio" data-open="capiteles-atrio"><b>Los capiteles</b><span>Hojas, uvas y animales</span></a><a href="#mensulas-atrio" data-open="mensulas-atrio"><b>Las ménsulas</b><span>Cristo, la Virgen, San Benito y San Agustín</span></a></div></li>
+    <li><a href="#torre" data-open="torre">La torre</a></li>
+  </ul></div></nav>
+<main>
+  <header>
+    <img class="logo" src="../vista-img/medalla.webp" alt="Medalla de San Benito" width="120" height="120">
+    <h1>Atrio</h1>
+    <span class="rule" aria-hidden="true"></span>
+  </header>
+
+  <p class="soon">Las obras de la entrada. Tocá una para conocerla de cerca.</p>
+
+  <ul class="obras">
+    <li>
+      <button class="card obra tri" type="button" data-kind="tri" data-id="san-benito-atrio" data-name="San Benito" data-short="Estatua de bronce de San Benito, sentado, con un brazo en alto y un libro en la otra mano. Es obra de Santiago Berna y se colocó en el atrio cuando se construyó, en 1935." data-full="Es obra de Santiago Berna y se colocó en el atrio cuando se construyó, en 1935.
+
+San Benito está sentado sobre un pedestal de piedra, entre columnas con capiteles tallados. Con una mano señala hacia arriba y con la otra sostiene un libro. La estatua es de bronce y está pintada de negro, salvo el pie, que se ve dorado: la pintura se fue gastando porque muchas personas lo tocan al pasar.">
+        <img src="../vista-img/63ff5d4f52.webp" loading="lazy" decoding="async" alt="Estatua de bronce de San Benito sentado, con un brazo en alto, en el atrio" width="400" height="200">
+        <span class="name">San Benito<span class="sub">Bronce · Santiago Berna</span></span>
+      </button>
+      <template>
+        <div class="parts"><figure class="part"><button class="zoom-btn" type="button" data-title="San Benito, de cuerpo entero" aria-label="Ampliar: San Benito, de cuerpo entero"><img src="../vista-img/558689805c.webp" loading="lazy" decoding="async" alt="San Benito sentado sobre su pedestal"><span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span></button><figcaption><h3>San Benito, de cuerpo entero</h3><p>La estatua sobre su pedestal, en el atrio de la capilla.</p></figcaption></figure><figure class="part"><button class="zoom-btn" type="button" data-title="El pie dorado" aria-label="Ampliar: El pie dorado"><img src="../vista-img/58b0e0ddb3.webp" loading="lazy" decoding="async" alt="Detalle del pie dorado de San Benito"><span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span></button><figcaption><h3>El pie dorado</h3><p>El bronce asoma donde la pintura negra se desgastó, porque es el lugar que la gente toca al pasar.</p></figcaption></figure></div>
+      </template>
+    </li>
+    <li>
+      <button class="card obra tri" type="button" data-kind="tri" data-id="anunciacion" data-name="La Anunciación" data-short="El arcángel Gabriel anuncia a la Virgen María que concebirá a Jesús. A la izquierda, María, de pie en un nicho con columnas; a la derecha, Gabriel, arrodillado sobre una repisa de piedra." data-full="Es la escena de la Anunciación: el arcángel Gabriel anuncia a la Virgen María que concebirá a Jesús (Lucas 1, 26-38). Talla en madera de ciprés, de Juan Manuel Giménez, de la localidad de Pilar.
+
+María, con el velo sobre la cabeza y las manos sobre el pecho, escucha dentro de su nicho, protegida por un vidrio. Gabriel, arrodillado, con una mano sobre el pecho y la otra levantada, le lleva el mensaje.">
+        <img src="../vista-img/287369d278.webp" loading="lazy" decoding="async" alt="La Anunciación: la Virgen María de pie en un nicho y el arcángel Gabriel arrodillado" width="400" height="200">
+        <span class="name">La Anunciación<span class="sub">Talla en madera de ciprés · Juan Manuel Giménez</span></span>
+      </button>
+      <template>
+        <div class="parts"><figure class="part"><button class="zoom-btn" type="button" data-title="La Virgen María" aria-label="Ampliar: La Virgen María"><img src="../vista-img/b0c448c002.webp" loading="lazy" decoding="async" alt="La Virgen María, figura de madera dentro de un nicho"><span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span></button><figcaption><h3>La Virgen María</h3><p>De pie en su nicho, con el velo sobre la cabeza y las manos sobre el pecho.</p></figcaption></figure><figure class="part"><button class="zoom-btn" type="button" data-title="El arcángel Gabriel" aria-label="Ampliar: El arcángel Gabriel"><img src="../vista-img/1392bfead6.webp" loading="lazy" decoding="async" alt="El arcángel Gabriel, figura de madera arrodillada sobre una repisa"><span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span></button><figcaption><h3>El arcángel Gabriel</h3><p>Arrodillado, con las alas plegadas, una mano sobre el pecho y la otra levantada.</p></figcaption></figure></div>
+      </template>
+    </li>
+  </ul>
+
+  <section class="sec"><h2>Columnas y ménsulas</h2></section>
+
+  <ul class="obras">
+    <li>
+      <button class="card obra tri" type="button" data-kind="tri" data-id="capiteles-atrio" data-name="Los capiteles" data-short="Las columnas del atrio terminan en capiteles tallados con hojas, racimos de uvas y animales: aves de cuello largo y otras figuras enfrentadas entre las hojas." data-full="Las columnas del atrio terminan en capiteles tallados. Cada uno tiene un tema distinto: hojas, racimos de uvas y animales, como aves de cuello largo o figuras enfrentadas.
+
+En el arte cristiano medieval, los capiteles enseñaban con imágenes. La vid y las uvas recuerdan a Cristo («Yo soy la vid») y al vino de la Eucaristía. Los animales enfrentados entre plantas servían de adorno y de enseñanza: a veces recuerdan la lucha entre el bien y el mal, y a veces la creación entera reunida en torno al árbol de la vida.
+
+Los capiteles de las columnas fueron modelados por Santiago Berna, que calcó y reprodujo algunos de los capiteles originales del monasterio de Santo Domingo de Silos, en España. Se eligieron algunos: en Silos hay muchos más. Este tipo de capiteles, con animales y plantas, es propio del arte románico.
+
+El pórtico del atrio es un diseño del P. Eleuterio y fue inaugurado en 1935.
+
+Tocá cada foto para verla de cerca.">
+        <img src="../vista-img/atrio-capiteles-card.webp" loading="lazy" decoding="async" alt="Capitel con dos aves de cuello largo enfrentadas" width="400" height="360">
+        <span class="name">Los capiteles<span class="sub">Santiago Berna</span></span>
+      </button>
+      <template>
+        <div class="parts"><figure class="part"><button class="zoom-btn" type="button" data-title="Hojas, uvas y animales" aria-label="Ampliar: Hojas, uvas y animales"><img src="../vista-img/atrio-capitel-1.webp" loading="lazy" decoding="async" alt="Capitel con una franja de hojas, racimos de uvas y animales entre las hojas"><span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span></button><figcaption><h3>Hojas, uvas y animales</h3><p>Arriba, una franja de círculos con hojas. Debajo, racimos de uvas y animales que asoman entre hojas largas.</p></figcaption></figure><figure class="part"><button class="zoom-btn" type="button" data-title="Aves de cuello largo" aria-label="Ampliar: Aves de cuello largo"><img src="../vista-img/atrio-capitel-2.webp" loading="lazy" decoding="async" alt="Capitel con dos aves de cuello largo enfrentadas, con los cuellos cruzados"><span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span></button><figcaption><h3>Aves de cuello largo</h3><p>Dos aves de cuello largo, que podrían ser cisnes, una frente a la otra, con los cuellos cruzados y los picos casi juntos, entre hojas. Arriba, una franja de hojas en espiral.</p></figcaption></figure><figure class="part"><button class="zoom-btn" type="button" data-title="Animales enfrentados" aria-label="Ampliar: Animales enfrentados"><img src="../vista-img/atrio-capitel-3.webp" loading="lazy" decoding="async" alt="Capitel con dos animales sentados, enfrentados, entre hojas"><span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span></button><figcaption><h3>Animales enfrentados</h3><p>Dos animales sentados, uno frente al otro, con las cabezas hacia arriba y una planta entre ellos. Arriba, una franja de volutas.</p></figcaption></figure></div>
+      </template>
+    </li>
+    <li>
+      <button class="card obra tri" type="button" data-kind="tri" data-id="mensulas-atrio" data-name="Las ménsulas" data-short="Bajo los arcos del atrio hay ménsulas blancas con hojas de acanto. Cuatro de ellas llevan figuras: Cristo, con la mano levantada, la Virgen con el Niño, San Benito y San Agustín." data-full="Bajo los arcos del atrio hay ménsulas blancas, talladas con hojas de acanto. En el centro de cuatro de ellas hay una figura: Cristo, con nimbo y la mano levantada en gesto de bendición; la Virgen con el Niño en brazos; San Benito, con capucha, barba y un libro; y San Agustín, con mitra y báculo, sosteniendo una iglesia en miniatura.
+
+Por estar a la entrada, suelen entenderse como una bienvenida: Cristo bendice a quien llega y María, su Madre, lo presenta a Jesús. La hoja de acanto se usa desde la antigüedad para adornar capiteles y ménsulas, y en el arte cristiano simboliza la vida que renace.
+
+Tocá cada foto para verla de cerca.">
+        <img src="../vista-img/atrio-mensulas-card.webp" loading="lazy" decoding="async" alt="Dos ménsulas con las figuras de Cristo y de la Virgen con el Niño" width="400" height="360">
+        <span class="name">Las ménsulas<span class="sub">Cristo, la Virgen, San Benito y San Agustín</span></span>
+      </button>
+      <template>
+        <div class="parts"><figure class="part"><button class="zoom-btn" type="button" data-title="Cristo" aria-label="Ampliar: Cristo"><img src="../vista-img/atrio-mensula-cristo.webp" loading="lazy" decoding="async" alt="Ménsula blanca con la figura de Cristo con nimbo y la mano levantada"><span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span></button><figcaption><h3>Cristo</h3><p>Cristo, con nimbo y la mano levantada en gesto de bendición, entre hojas de acanto.</p></figcaption></figure><figure class="part"><button class="zoom-btn" type="button" data-title="La Virgen con el Niño" aria-label="Ampliar: La Virgen con el Niño"><img src="../vista-img/atrio-mensula-virgen.webp" loading="lazy" decoding="async" alt="Ménsula blanca con la figura de la Virgen con el Niño en brazos"><span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span></button><figcaption><h3>La Virgen con el Niño</h3><p>La Virgen con el Niño en brazos, con nimbo, entre hojas de acanto.</p></figcaption></figure><figure class="part"><button class="zoom-btn" type="button" data-title="San Benito" aria-label="Ampliar: San Benito"><img src="../vista-img/atrio-mensula-benito.webp" loading="lazy" decoding="async" alt="Ménsula blanca con San Benito: monje con nimbo, capucha y barba, con la mano levantada y un libro"><span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span></button><figcaption><h3>San Benito</h3><p>San Benito, con capucha y barba, bendice con la mano y sostiene un libro, el de su Regla.</p></figcaption></figure><figure class="part"><button class="zoom-btn" type="button" data-title="San Agustín" aria-label="Ampliar: San Agustín"><img src="../vista-img/atrio-mensula-agustin.webp" loading="lazy" decoding="async" alt="Ménsula blanca con San Agustín: figura con nimbo, mitra y báculo que sostiene una iglesia en miniatura"><span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span></button><figcaption><h3>San Agustín</h3><p>San Agustín, con mitra y báculo, sosteniendo una iglesia en miniatura.</p></figcaption></figure></div>
+      </template>
+    </li>
+  </ul>
+
+  <section class="sec"><h2>La torre</h2></section>
+
+  <ul class="obras sola">
+    <li>
+      <button class="card obra tri" type="button" data-kind="tri" data-id="torre" data-name="La torre" data-short="Una pequeña torre de ladrillo con esquinas de piedra y techo de tejas, donada por la esposa del presidente Agustín P. Justo, doña Ana Bernal. Remata con una veleta en forma de gallo y un pararrayos." data-full="Una pequeña torre de ladrillo a la vista, con las esquinas reforzadas con piedra y una cornisa de arquillos bajo el techo de tejas. Fue donada por la esposa del presidente Agustín P. Justo, doña Ana Bernal. Una placa de mármol, en el corredor, dice: «Torre. A la memoria del General Agustín P. Justo y de su esposa Doña Ana Bernal. MCMXLVI» (1946).
+
+Se ve desde el atrio y está junto al campanario de la iglesia.
+
+En cada lado tiene un óculo (una ventana redonda) y ventanas en arco con persianas; abajo hay dos arcos más, uno de ellos ciego.
+
+Arriba remata con una veleta en forma de gallo, con las letras N, S, E y O que marcan los puntos cardinales, y en la punta un pararrayos.
+
+Una curiosidad: esta torre era el punto más alto de toda la zona, y por eso la municipalidad pidió que se le pusiera un pararrayos.">
+        <img src="../vista-img/torre-card.webp" loading="lazy" decoding="async" alt="La torre de ladrillo vista desde el atrio, junto al campanario" width="400" height="200">
+        <span class="name">La torre<span class="sub">Veleta y pararrayos</span></span>
+      </button>
+      <template>
+        <div class="parts"><figure class="part"><button class="zoom-btn" type="button" data-title="La torre" aria-label="Ampliar: La torre"><img src="../vista-img/torre-frente.webp" loading="lazy" decoding="async" alt="La torre de ladrillo con esquinas de piedra, techo de tejas y una veleta con forma de gallo"><span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span></button><figcaption><h3>La torre</h3><p>Vista de frente: ladrillo, piedra y techo de tejas.</p></figcaption></figure><figure class="part"><button class="zoom-btn" type="button" data-title="Desde el atrio" aria-label="Ampliar: Desde el atrio"><img src="../vista-img/torre-atrio.webp" loading="lazy" decoding="async" alt="Vista de la torre desde el atrio, sobre los arcos y las columnas"><span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span></button><figcaption><h3>Desde el atrio</h3><p>Así se ve al entrar al atrio, sobre los arcos y las columnas.</p></figcaption></figure><figure class="part"><button class="zoom-btn" type="button" data-title="Óculo y persianas" aria-label="Ampliar: Óculo y persianas"><img src="../vista-img/torre-detalle.webp" loading="lazy" decoding="async" alt="Detalle de la torre con el óculo, las ventanas con persianas y la cornisa de arquillos"><span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span></button><figcaption><h3>Óculo y persianas</h3><p>El óculo, las ventanas en arco con persianas y la cornisa de arquillos.</p></figcaption></figure><figure class="part"><button class="zoom-btn" type="button" data-title="La veleta y el pararrayos" aria-label="Ampliar: La veleta y el pararrayos"><img src="../vista-img/torre-veleta.webp" loading="lazy" decoding="async" alt="Veleta con forma de gallo, con las letras N, S, E y O, y un pararrayos en la punta"><span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span></button><figcaption><h3>La veleta y el pararrayos</h3><p>El gallo, las letras de los puntos cardinales y, arriba, el pararrayos.</p></figcaption></figure><figure class="part"><button class="zoom-btn" type="button" data-title="La placa" aria-label="Ampliar: La placa"><img src="../vista-img/torre-placa.webp" loading="lazy" decoding="async" alt="Placa de mármol: Torre, a la memoria del General Agustín P. Justo y de su esposa Doña Ana Bernal, MCMXLVI"><span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span></button><figcaption><h3>La placa</h3><p>Placa de mármol en el corredor: «Torre. A la memoria del General Agustín P. Justo y de su esposa Doña Ana Bernal. MCMXLVI».</p></figcaption></figure></div>
+      </template>
+    </li>
+  </ul>
+
+  <div class="social">
+    <a class="ig" href="https://www.instagram.com/sanbenitosanteria" target="_blank" rel="noopener" aria-label="Instagram de San Benito Santería">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>
+    </a>
+  </div>
+</main>
+
+<dialog class="saint" id="saint" aria-labelledby="saint-name">
+  <div class="sheet">
+    <img id="saint-img" src="" alt="">
+    <div class="body">
+      <h2 id="saint-name"></h2>
+      <div id="saint-text"></div>
+      <div class="actions">
+        <button class="more" id="saint-more" type="button" aria-expanded="false">Leer más</button>
+        <a class="close" id="ver-todo" href="atrio.html?de=inicio" hidden>Ver todo el atrio</a>
+        <button class="close" id="saint-close" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="zoom" id="zoom" aria-label="Imagen ampliada">
+  <div class="zoom-bar">
+    <div class="zoom-cap"><b id="zoom-title"></b><span id="zoom-hint">Tocá la imagen para acercar</span></div>
+    <button class="close" id="zoom-close" type="button">Cerrar</button>
+  </div>
+  <div class="zoom-stage" id="zoom-stage"><img id="zoom-img" src="" alt=""></div>
+</dialog>
+
+<script>/*vuelve-a-portada*/(function(){try{window.__sbHome=!!(location.hash&&/[?&]de=inicio(&|$)/.test(location.search)&&window.matchMedia("(min-width: 900px)").matches);}catch(e){window.__sbHome=false;}})();</script>
+<script>
+(function () {
+  var dlg = document.getElementById("saint");
+  var img = document.getElementById("saint-img");
+  var nameEl = document.getElementById("saint-name");
+  var textEl = document.getElementById("saint-text");
+  var moreBtn = document.getElementById("saint-more");
+  var cards = document.querySelectorAll("button.card");
+  var current = null;
+  var expanded = false;
+
+  function render() {
+    var parts = current.getAttribute(expanded ? "data-full" : "data-short").split("\n\n");
+    textEl.textContent = "";
+    for (var j = 0; j < parts.length; j++) {
+      var p = document.createElement("p");
+      p.textContent = parts[j];
+      textEl.appendChild(p);
+    }
+    if (expanded) {
+      var tpl = current.parentNode.querySelector("template");
+      if (tpl) { textEl.appendChild(tpl.content.cloneNode(true)); }
+    }
+    moreBtn.textContent = expanded ? "Leer menos" : "Leer más";
+    moreBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
+  }
+  function open(card, sid) {
+    current = card;
+    expanded = !!sid;
+    var pic = card.querySelector("img");
+    img.src = pic.src;
+    img.alt = pic.alt;
+    var kind = card.getAttribute("data-kind");
+    img.className = kind === "obra" ? "wide" : (kind === "tri" ? "tri" : "");
+    nameEl.textContent = card.getAttribute("data-name");
+    render();
+    if (!dlg.open) {
+      if (dlg.showModal) { dlg.showModal(); } else { dlg.setAttribute("open", ""); }
+    }
+    dlg.scrollTop = 0;
+    if (sid) {
+      var secs = textEl.querySelectorAll(".tri-saint");
+      for (var k = 0; k < secs.length; k++) {
+        if (secs[k].getAttribute("data-id") === sid) {
+          var sb = secs[k].querySelector("button.s-more");
+          if (sb && secs[k].querySelector(".full").hidden) { sb.click(); }
+          secs[k].scrollIntoView({ block: "start" });
+        }
+      }
+    }
+  }
+  function close() {
+    if (dlg.close) { dlg.close(); } else { dlg.removeAttribute("open"); }
+  }
+  function fromHash() {
+    var id = "";
+    try { id = decodeURIComponent(location.hash.replace("#", "")); } catch (e) { id = ""; }
+    if (!id) { return; }
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].getAttribute("data-id") === id) { open(cards[i]); return; }
+      var ids = (cards[i].getAttribute("data-ids") || "").split(" ");
+      if (ids.indexOf(id) > -1) { open(cards[i], id); return; }
+    }
+  }
+  for (var i = 0; i < cards.length; i++) {
+    cards[i].addEventListener("click", function (e) { open(e.currentTarget); });
+  }
+  moreBtn.addEventListener("click", function () {
+    expanded = !expanded;
+    render();
+    if (expanded) { nameEl.scrollIntoView({ block: "start" }); } else { dlg.scrollTop = 0; }
+  });
+  var zdlg = document.getElementById("zoom");
+  var zimg = document.getElementById("zoom-img");
+  var zstage = document.getElementById("zoom-stage");
+  var zhint = document.getElementById("zoom-hint");
+  textEl.addEventListener("click", function (e) {
+    var sm = e.target.closest ? e.target.closest("button.s-more") : null;
+    if (sm) {
+      var sec = sm.closest(".tri-saint"), fb = sec.querySelector(".full");
+      var show = fb.hidden;
+      fb.hidden = !show;
+      sm.textContent = show ? "Leer menos" : "Leer más";
+      sm.setAttribute("aria-expanded", show ? "true" : "false");
+      return;
+    }
+    var btn = e.target.closest ? e.target.closest("button.zoom-btn") : null;
+    if (!btn) { return; }
+    var im = btn.querySelector("img");
+    zimg.src = im.src;
+    zimg.alt = im.alt;
+    document.getElementById("zoom-title").textContent = btn.getAttribute("data-title");
+    zstage.className = "zoom-stage";
+    zhint.textContent = "Tocá la imagen para acercar";
+    if (zdlg.showModal) { zdlg.showModal(); } else { zdlg.setAttribute("open", ""); }
+    zstage.scrollTop = 0;
+    zstage.scrollLeft = 0;
+  });
+  img.addEventListener("click", function () {
+    if (img.className !== "tri") { return; }
+    zimg.src = img.src;
+    zimg.alt = img.alt;
+    document.getElementById("zoom-title").textContent = nameEl.textContent;
+    zstage.className = "zoom-stage";
+    zhint.textContent = "Tocá la imagen para acercar";
+    if (zdlg.showModal) { zdlg.showModal(); } else { zdlg.setAttribute("open", ""); }
+  });
+  zimg.addEventListener("click", function () {
+    var big = zstage.classList.toggle("big");
+    zhint.textContent = big ? "Deslizá para recorrer. Tocá para volver" : "Tocá la imagen para acercar";
+    zstage.scrollTop = big ? (zstage.scrollHeight - zstage.clientHeight) / 2 : 0;
+    zstage.scrollLeft = big ? (zstage.scrollWidth - zstage.clientWidth) / 2 : 0;
+  });
+  document.getElementById("zoom-close").addEventListener("click", function () {
+    if (zdlg.close) { zdlg.close(); } else { zdlg.removeAttribute("open"); }
+  });
+  document.getElementById("saint-close").addEventListener("click", close);
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) { close(); } });
+  dlg.addEventListener("close", function () {
+    if (window.__sbHome) { window.__sbHome = false; document.documentElement.classList.add("sb-leaving"); history.back(); return; }
+    try { if (location.hash) { history.replaceState(null, "", location.pathname + location.search); } } catch (e) {}
+  });
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+})();
+</script>
+<script>/*proteccion liviana*/(function(){var d=document;function n(e){if(e.target&&(e.target.tagName==='IMG'||e.target.closest&&e.target.closest('img,picture,dialog'))){e.preventDefault();}}
+d.addEventListener('contextmenu',n);d.addEventListener('dragstart',n);})();</script>
+<style>img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}</style>
+<script>/*atras-al-inicio*/(function(){try{if(/[?&]de=inicio(&|$)/.test(location.search)&&window.matchMedia("(min-width: 900px)").matches){window.__sbGoHome=function(){location.replace("index.html");};}}catch(e){}})();</script>
+<script>/*atras-cierra-ventana*/(function(){
+var ds=[].slice.call(document.querySelectorAll("dialog"));if(window.__sbHome){ds=ds.filter(function(d){return d.id!=="saint";});}if(!ds.length||!history.pushState){return;}
+var depth=0,ignore=false,was=[];
+function mark(d){d._byPop=false;}
+ds.forEach(function(d,i){was[i]=d.open;mark(d);
+ new MutationObserver(function(){
+  if(d.open&&!was[i]){was[i]=true;try{history.pushState({sb:1},"",location.href);depth++;}catch(e){}}
+  else if(!d.open&&was[i]){was[i]=false;
+   if(d._byPop){d._byPop=false;}
+   else if(depth>0){depth--;ignore=true;history.back();}
+  }
+ }).observe(d,{attributes:true,attributeFilter:["open"]});
+});
+window.addEventListener("popstate",function(){
+ if(ignore){ignore=false;return;}
+ if(depth<=0){if(window.__sbGoHome){window.__sbGoHome();}return;}
+ for(var i=ds.length-1;i>=0;i--){
+  if(ds[i].open){depth--;ds[i]._byPop=true;if(ds[i].close){ds[i].close();}else{ds[i].removeAttribute("open");}break;}
+ }
+});
+})();</script>
+<script>/*menu-tactil*/(function(){var dd=[].slice.call(document.querySelectorAll(".pc-bar .dd"));if(!dd.length){return;}
+var tipo="mouse";document.addEventListener("pointerdown",function(e){tipo=e.pointerType||"mouse";},true);
+function cerrar(x){dd.forEach(function(d){if(d!==x){d.classList.remove("open");}});}
+dd.forEach(function(d){var a=d.querySelector(":scope > a");a.addEventListener("click",function(e){if(tipo!=="mouse"&&!d.classList.contains("open")){e.preventDefault();cerrar(d);d.classList.add("open");}});
+ d.querySelectorAll(".sub a").forEach(function(l){l.addEventListener("click",function(){d.classList.remove("open");if(document.activeElement&&document.activeElement.blur){document.activeElement.blur();}});});});
+document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest(".pc-bar .dd")){cerrar(null);}});})();</script>
+<script>/*salida-limpia*/(function(){var h=document.documentElement;function go(){h.classList.add("sb-leaving");setTimeout(function(){h.classList.remove("sb-leaving");},1500);}
+window.addEventListener("pageshow",function(){h.classList.remove("sb-leaving");});
+var s=document.getElementById("saint");if(!s){return;}
+s.addEventListener("cancel",function(){if(window.__sbHome){go();}});
+var c=document.getElementById("saint-close");if(c){c.addEventListener("click",function(){if(window.__sbHome){go();}},true);}
+s.addEventListener("click",function(e){if(e.target===s&&window.__sbHome){go();}},true);})();</script>
+<script>/*menu-abre-ficha*/(function(){[].slice.call(document.querySelectorAll(".pc-bar a[data-open]")).forEach(function(a){a.addEventListener("click",function(e){var b=document.querySelector('button.card[data-id="'+a.getAttribute("data-open")+'"]');if(b){e.preventDefault();b.click();}});});})();</script>
+<script>/*ver-todo*/(function(){var a=document.getElementById("ver-todo");if(!a){return;}
+if(window.__sbHome){a.hidden=false;}
+a.addEventListener("click",function(e){e.preventDefault();window.__sbHome=false;location.replace(a.getAttribute("href"));});})();</script>
+</body>
+</html>

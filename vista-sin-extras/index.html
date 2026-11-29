@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Capilla Santo Cristo</title>
+<style>@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(../vista-fonts/cormorant-garamond-600.woff) format("woff")}@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:700;font-display:swap;src:url(../vista-fonts/cormorant-garamond-700.woff) format("woff")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../vista-fonts/dm-sans-400.woff) format("woff")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url(../vista-fonts/dm-sans-500.woff) format("woff")}@font-face{font-family:"DM Sans";font-style:normal;font-weight:600;font-display:swap;src:url(../vista-fonts/dm-sans-600.woff) format("woff")}
+/* ===== Portada para computadora: más información (solo en pantallas de 1100 px o más) ===== */
+.pc-only { display: none; }
+@media (min-width: 900px) {
+  .pc-only { display: block; }
+  .hist h2 { font: 700 40px/1.05 var(--display); text-align: center; margin: 0 0 28px; text-wrap: balance; }
+  .time { list-style: none; margin: 0; padding: 22px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; border-top: 2px solid var(--line); }
+  .time li { position: relative; display: flex; flex-direction: column; gap: 8px; }
+  .time li::before { content: ""; position: absolute; left: 0; top: -30px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+  .time .y { font: 700 34px/1 var(--display); color: var(--fg); }
+  .time .t { font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .hours.wide { box-sizing: border-box; width: 100%; max-width: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; padding: 30px 34px; }
+  .hours.wide h2 { grid-column: 1 / -1; }
+  .hours.wide .mail, .hours.wide > a { grid-column: 1 / -1; justify-self: start; }
+}
+
+/* ===== Portada PC v5: barra, portada grande y secciones (solo 1100 px o más) ===== */
+@media (min-width: 900px) {
+  html { scroll-behavior: smooth; }
+  html body { padding-top: 0; }
+  main > header { display: none; }
+  .pc-bar { position: sticky; top: 0; z-index: 20; background: rgba(24,18,19,.94); border-bottom: 1px solid var(--line); backdrop-filter: blur(6px); }
+  .pc-bar .in { max-width: 1040px; margin: 0 auto; height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .pc-bar .brand { display: flex; align-items: center; gap: 12px; color: var(--fg); text-decoration: none; font: 700 24px/1 var(--display); }
+  .pc-bar .brand img { width: 40px; height: 40px; }
+  .pc-bar ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 30px; }
+  .pc-bar ul a { color: var(--muted); text-decoration: none; font: 500 18px/1 var(--body); padding: 8px 0; border-bottom: 2px solid transparent; }
+  .pc-bar ul a:hover { color: var(--fg); border-color: var(--accent); }
+  main { margin-top: 28px; gap: 56px; }
+  main > * { order: 50; }
+  .pc-hero { order: 1; position: relative; height: 480px; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); }
+  .pc-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .pc-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(24,18,19,.92) 0%, rgba(24,18,19,.55) 48%, rgba(24,18,19,0) 100%); }
+  .pc-hero .txt { position: absolute; z-index: 2; left: 48px; bottom: 48px; max-width: 520px; }
+  main .pc-hero h1 { font: 700 64px/1 var(--display); margin: 0 0 14px; text-align: left; letter-spacing: 0; text-wrap: balance; }
+  main .pc-hero p { font-size: 18px; line-height: 1.5; color: var(--fg); opacity: .9; margin: 0 0 24px; }
+  .pc-hero .btns { display: flex; gap: 12px; }
+  .pc-hero .btn { text-decoration: none; font: 600 15px/1 var(--body); padding: 14px 22px; border-radius: 999px; border: 1px solid var(--accent); color: var(--fg); }
+  .pc-hero .btn.main { background: var(--accent); color: #1c1214; }
+  .menu { order: 2; }
+  .hist { order: 3; }
+  .pc-obras { order: 4; }
+  .pc-atrio { order: 5; }
+  #horarios-pc, .pc-only:has(#horarios-pc) { order: 6; }
+  .pc-visita { order: 7; }
+  .social { order: 8; }
+  .sec-h { font: 700 40px/1.05 var(--display); text-align: center; margin: 0 0 8px; }
+  .sec-s { text-align: center; color: var(--muted); margin: 0 0 28px; font-size: 16px; }
+  .obras3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .oc { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-decoration: none; color: var(--fg); transition: transform .15s, border-color .15s; }
+  .oc:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .oc img { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: 50% 35%; display: block; }
+  .oc div { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; }
+  .oc b { font: 700 26px/1.1 var(--display); }
+  .oc span { color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .pc-atrio .box { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+  .pc-atrio img { width: 100%; height: 100%; min-height: 380px; object-fit: cover; object-position: 50% 30%; display: block; }
+  .pc-atrio .t { padding: 44px 46px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .pc-atrio h2 { font: 700 40px/1.05 var(--display); margin: 0; }
+  .pc-atrio p { color: var(--muted); font-size: 17px; line-height: 1.6; margin: 0; }
+  .pc-atrio a { align-self: flex-start; margin-top: 8px; text-decoration: none; font: 600 15px/1 var(--body); padding: 13px 22px; border-radius: 999px; border: 1px solid var(--accent); color: var(--fg); }
+  .pc-visita { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 34px; text-align: center; }
+  .pc-visita h2 { font: 700 40px/1.05 var(--display); margin: 0 0 12px; }
+  .pc-visita p { color: var(--muted); margin: 0 0 6px; font-size: 17px; line-height: 1.6; }
+  .pc-visita .ph { color: var(--accent); }
+}
+
+@media (min-width: 900px) {
+  .pc-bar ul { align-items: center; }
+  .pc-bar li { position: relative; }
+  .pc-bar li > a i { font-style: normal; font-size: 11px; margin-left: 3px; opacity: .7; }
+  .pc-bar .sub { display: none; position: absolute; right: 0; top: 100%; min-width: 270px; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 34px rgba(0,0,0,.45); flex-direction: column; gap: 2px; }
+  .pc-bar li.dd::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; }
+  .pc-bar .dd:hover .sub, .pc-bar .dd:focus-within .sub { display: flex; }
+  .pc-bar .sub a { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 10px; border-bottom: 0; color: var(--fg); }
+  .pc-bar .sub a:hover { background: var(--bg); }
+  .pc-bar .sub b { font: 700 19px/1.1 var(--display); }
+  .pc-bar .sub span { font: 400 13px/1.3 var(--body); color: var(--muted); }
+}
+
+@media (min-width: 900px) { .pc-bar .dd.open .sub { display: flex; } }
+
+@media (min-width: 900px) {
+  @keyframes sb-abrir { from { opacity: 0; transform: scale(.92); border-radius: 30px; } to { opacity: 1; transform: none; border-radius: 14px; } }
+  @keyframes sb-item { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+  .pc-bar .dd:hover .sub, .pc-bar .dd:focus-within .sub, .pc-bar .dd.open .sub { animation: sb-abrir .26s cubic-bezier(.2,.8,.2,1) both; transform-origin: top right; }
+  .pc-bar .dd:hover .sub a, .pc-bar .dd:focus-within .sub a, .pc-bar .dd.open .sub a { animation: sb-item .3s cubic-bezier(.2,.8,.2,1) both; }
+  .pc-bar .sub a:nth-child(1) { animation-delay: .04s !important; }
+  .pc-bar .sub a:nth-child(2) { animation-delay: .09s !important; }
+  .pc-bar .sub a:nth-child(3) { animation-delay: .14s !important; }
+  .pc-bar .sub a:nth-child(4) { animation-delay: .19s !important; }
+  .pc-bar .sub a:nth-child(5) { animation-delay: .24s !important; }
+  .pc-bar .sub a:nth-child(6) { animation-delay: .29s !important; }
+  .pc-bar .sub a:nth-child(7) { animation-delay: .34s !important; }
+  .pc-bar .sub a:nth-child(8) { animation-delay: .39s !important; }
+  .pc-bar .sub { max-height: calc(100vh - 90px); overflow-y: auto; }
+  .pc-bar .sub a { padding: 8px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-bar .sub, .pc-bar .sub a { animation: none !important; }
+}
+
+@media (min-width: 900px) {
+  html body main { max-width: 1180px; margin-top: 52px; gap: 64px; }
+  html body main > nav.menu { display: none; }
+  html body .pc-hero { order: 0; position: relative; width: 100%; height: 540px; border: 0; border-radius: 0; overflow: hidden; }
+  html body .pc-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+  html body .pc-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(24,18,19,.94) 0%, rgba(24,18,19,.6) 45%, rgba(24,18,19,.05) 100%), linear-gradient(0deg, var(--bg) 0%, rgba(24,18,19,0) 22%); }
+  html body .pc-hero .inn { position: relative; z-index: 2; max-width: 1180px; height: 100%; margin: 0 auto; }
+  html body .pc-hero .txt { position: absolute; left: 24px; bottom: 72px; max-width: 560px; }
+  html body .pc-hero .btns { display: flex; }
+  html body .pc-hero h1 { font: 700 68px/1 var(--display); margin: 0 0 16px; text-align: left; letter-spacing: 0; text-wrap: balance; }
+  html body .pc-hero p { font-size: 19px; line-height: 1.5; color: var(--fg); opacity: .92; margin: 0 0 26px; }
+  html body .pc-mas { order: 5; }
+  html body .pc-atrio { order: 6; }
+  html body main > div.pc-only:has(#horarios-pc) { order: 7; }
+  html body .pc-visita { order: 8; }
+  html body .social { order: 9; }
+  html body .pc-foot { order: 10; text-align: center; padding: 8px 0 12px; border-top: 1px solid var(--line); padding-top: 34px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  html body .pc-foot img { margin-bottom: 4px; opacity: .9; }
+  html body .pc-foot p { margin: 0; color: var(--muted); font-size: 15px; }
+  html body .pc-foot b { font: 700 22px/1 var(--display); color: var(--fg); }
+  html body .pc-foot a { color: var(--accent); }
+  html body .pc-bar .in { max-width: none; }
+}
+@media (min-width: 900px) {
+  body::before, body::after { content: ""; position: fixed; top: var(--wm, 78vh); width: clamp(220px, 24vw, 360px); height: clamp(220px, 24vw, 360px); background: url(../vista-img/medalla.webp) center/contain no-repeat; opacity: .06; pointer-events: none; z-index: 0; transform: translateY(-50%); }
+  body::before { left: calc(clamp(220px, 24vw, 360px) * -.25); }
+  body::after { content: "ORA ET LABORA"; background: none; width: auto; height: auto; right: clamp(16px, 3vw, 56px); top: var(--wm2, 90vh); font: 600 clamp(22px, 2.3vw, 32px)/1 var(--display); letter-spacing: .32em; color: var(--fg); opacity: .09; writing-mode: vertical-rl; white-space: nowrap; }
+  html body main { position: relative; z-index: 1; }
+  html body .pc-bar { position: sticky; z-index: 30; }
+}
+
+
+@media (min-width: 900px) {
+  html body { padding-left: 0; padding-right: 0; }
+  html body main { padding-left: 24px; padding-right: 24px; box-sizing: border-box; }
+  html body .pc-hero { z-index: 1; }
+  html body .pc-bar { z-index: 30; }
+  html body .pc-hero .inn { padding: 0 24px; box-sizing: border-box; }
+  html body .pc-bar .in { padding: 0 56px; box-sizing: border-box; }
+}
+
+@media (min-width: 900px) {
+  html body .pc-benito { order: 4; }
+  html body .pc-obras { order: 5; }
+  html body .pc-mas { order: 6; }
+  html body .pc-atrio { order: 7; }
+  html body .pc-oficios { order: 8; }
+  html body main > div.pc-only:has(#horarios-pc) { order: 9; }
+  html body .pc-visita { order: 10; }
+  html body .social { order: 11; }
+  html body .pc-foot { order: 12; }
+  .pc-benito .box { display: grid; grid-template-columns: 1.25fr 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+  .pc-benito .t { padding: 44px 46px; display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+  .pc-benito h2 { font: 700 40px/1.05 var(--display); margin: 0; }
+  .pc-benito p { color: var(--muted); font-size: 17px; line-height: 1.65; margin: 0; }
+  .pc-benito i { color: var(--fg); }
+  .pc-benito a { align-self: flex-start; margin-top: 6px; text-decoration: none; font: 600 15px/1 var(--body); padding: 13px 22px; border-radius: 999px; border: 1px solid var(--accent); color: var(--fg); }
+  .pc-benito img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; object-position: 50% 30%; display: block; }
+  .of4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .of { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px; display: flex; flex-direction: column; gap: 8px; }
+  .of b { font: 700 28px/1.05 var(--display); }
+  .of i { font-style: normal; font: 600 12px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .of span { color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .d21 { margin-top: 18px; display: flex; align-items: baseline; justify-content: center; gap: 18px; flex-wrap: wrap; text-align: center; padding: 22px 28px; border-radius: 18px; border: 1px solid var(--accent); background: rgba(224,135,146,.08); }
+  .d21 b { font: 700 26px/1.1 var(--display); color: var(--fg); }
+  .d21 span { color: var(--fg); opacity: .9; font-size: 16px; }
+}
+</style>
+<style>
+/* Layout: medalla y título, grilla de santos en dos columnas, sección Capilla Santo Cristo en una columna; cada tarjeta abre un panel con foto, reseña corta y "Leer más" */
+:root {
+  --bg: #181213;
+  --surface: #241b1d;
+  --fg: #f1e9e6;
+  --muted: #b4a5a7;
+  --line: #3a2e31;
+  --accent: #e08792;
+  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body);
+  padding-block: 40px 36px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.logo { width: 120px; height: 120px; max-width: 100%; display: block; }
+h1 { font: 700 40px/1.02 var(--display); letter-spacing: 0.01em; margin: 0; text-align: center; text-wrap: balance; }
+.rule { width: 48px; height: 2px; background: var(--accent); border-radius: 2px; }
+ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+ul.obras { grid-template-columns: minmax(0, 1fr); }
+button.card {
+  display: flex; flex-direction: column; min-width: 0; width: 100%; height: 100%; padding: 0; margin: 0;
+  background: var(--surface); color: var(--fg); font: inherit; text-align: inherit; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  transition: border-color .12s ease, transform .12s ease;
+}
+button.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+button.card img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 3%; display: block; max-width: 100%; }
+button.card.obra img { aspect-ratio: 2 / 1; object-position: 50% 50%; }
+button.card.tri img { aspect-ratio: 10 / 9; object-position: 50% 50%; }
+.name { padding: 12px 12px 14px; font: 700 18px/1.15 var(--display); text-align: center; text-wrap: balance; flex: 1; display: grid; place-items: center; gap: 4px; }
+.name .sub { font: 500 12px/1.2 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.sec { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; margin-top: 12px; }
+.sec h2 { font: 700 32px/1.05 var(--display); margin: 0; text-wrap: balance; }
+.sec p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; max-width: 38ch; }
+.social { display: flex; justify-content: center; }
+a.ig {
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--accent); border: 1px solid var(--line); background: var(--surface);
+}
+a.ig:hover { border-color: var(--accent); }
+a.ig svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Panel */
+dialog.saint {
+  width: min(440px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 0; overflow: auto; overscroll-behavior: contain;
+  background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 16px;
+}
+dialog.saint::backdrop { background: rgba(8, 5, 6, 0.78); }
+.sheet { display: flex; flex-direction: column; }
+.sheet img { width: 100%; height: 300px; object-fit: cover; object-position: 50% 2%; display: block; max-width: 100%; }
+.sheet img.wide { height: auto; aspect-ratio: 2 / 1; object-position: 50% 50%; }
+.sheet img.tri { height: auto; aspect-ratio: 10 / 9; object-position: 50% 50%; cursor: zoom-in; }
+.body { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+.body h2 { font: 700 30px/1.05 var(--display); margin: 0; text-wrap: balance; }
+#saint-text { display: flex; flex-direction: column; gap: 12px; }
+.body p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--muted); max-width: 65ch; }
+.parts { display: flex; flex-direction: column; gap: 24px; margin-top: 6px; }
+.part { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.part .zoom-btn { position: relative; display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; border-radius: 10px; }
+.part .zoom-btn img { width: 100%; height: auto; aspect-ratio: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
+.part .zoom-btn .lens {
+  position: absolute; right: 10px; bottom: 10px; width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(24, 18, 19, 0.78); color: var(--fg); display: grid; place-items: center;
+}
+.part .zoom-btn .lens svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+.tri-saint { padding-top: 22px; border-top: 1px solid var(--line); }
+.tri-saint .zoom-btn img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 2%; }
+.tri-saint .full { display: flex; flex-direction: column; gap: 12px; }
+.tri-saint .full[hidden] { display: none; }
+.tri-saint .s-more { align-self: flex-start; margin-top: 4px; padding: 9px 16px; font-size: 14px; }
+.part figcaption { display: flex; flex-direction: column; gap: 6px; }
+.part h3 { font: 700 23px/1.1 var(--display); margin: 0; text-wrap: balance; }
+.body .part p { font-size: 15.5px; line-height: 1.6; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.more {
+  font: 600 15px/1 var(--body); color: var(--accent); background: transparent; cursor: pointer;
+  border: 1px solid var(--accent); border-radius: 999px; padding: 11px 20px;
+}
+.more:hover { background: var(--accent); color: var(--surface); }
+.close {
+  font: 600 15px/1 var(--body); color: var(--fg); background: transparent; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; padding: 11px 20px;
+}
+.close:hover { border-color: var(--accent); }
+.pin {
+  position: absolute; width: 28px; height: 28px; border-radius: 50%; transform: translate(-50%, -50%);
+  background: var(--accent); color: #181213; border: 2px solid #181213;
+  font: 700 14px/1 var(--body); display: grid; place-items: center; pointer-events: none;
+}
+ol.legend { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+ol.legend li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; }
+ol.legend .n {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #181213;
+  font: 700 14px/1 var(--body); display: grid; place-items: center;
+}
+ol.legend b { display: block; font: 700 18px/1.15 var(--display); color: var(--fg); }
+ol.legend span.t { display: block; margin-top: 2px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+/* Ampliar imagen */
+dialog.zoom {
+  width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0;
+  background: #080506; color: var(--fg);
+}
+dialog.zoom[open] { display: flex; flex-direction: column; }
+.zoom-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));
+  padding-top: calc(12px + env(safe-area-inset-top, 0px));
+}
+.zoom-cap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.zoom-cap b { font: 700 20px/1.1 var(--display); }
+.zoom-cap span { font-size: 13px; color: var(--muted); }
+.zoom-stage { flex: 1; min-height: 0; overflow: auto; display: grid; place-items: center; padding: 0 8px 16px; }
+.zoom-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; cursor: zoom-in; border-radius: 6px; }
+.zoom-stage.big { display: block; }
+.zoom-stage.big img { max-width: none; max-height: none; cursor: zoom-out; }
+@media (prefers-reduced-motion: reduce) { button.card { transition: none; } }
+
+.menu { display: flex; flex-direction: column; gap: 14px; }
+a.mi {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none;
+  background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 14px; padding: 20px 20px;
+  transition: border-color .12s ease, transform .12s ease;
+}
+a.mi:hover { border-color: var(--accent); transform: translateY(-2px); }
+a.mi b { font: 700 26px/1.1 var(--display); display: block; }
+a.mi span.d { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+a.mi svg { flex: none; width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+a.back { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; font-size: 15px; padding: 6px 0; }
+a.back:hover { color: var(--accent); }
+a.back svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.soon { text-align: center; color: var(--muted); font-size: 16px; line-height: 1.6; margin: 0; }
+.hours { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.hours h2 { font: 700 28px/1.05 var(--display); margin: 0; }
+.hours h3 { font: 600 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.hours dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; font-size: 15px; line-height: 1.45; }
+.hours dt { color: var(--muted); }
+.hours dd { margin: 0; text-align: right; font-weight: 500; }
+.hours .note { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+a.mail { align-self: flex-start; display: inline-block; text-decoration: none; color: var(--fg); border: 1px solid var(--accent); border-radius: 999px; padding: 11px 18px; font: 600 15px/1 var(--body); max-width: 100%; overflow-wrap: anywhere; }
+a.mail:hover { background: var(--accent); color: #181213; }
+
+/* ===== Computadora (pantallas de 1100 px o más). El celular no cambia. ===== */
+@media (min-width: 900px) {
+  body { padding-block: 64px 56px; }
+  main { max-width: 1040px; gap: 40px; }
+  .logo { width: 140px; height: 140px; }
+  h1 { font-size: 56px; }
+  ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  ul.obras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  ul:has(> li:only-child) { grid-template-columns: minmax(0, 1fr); max-width: 560px; width: 100%; margin-inline: auto; }
+  ul.obras button.card img { aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 35%; }
+  .name { font-size: 22px; padding: 16px 16px 18px; }
+  .sec h2 { font-size: 40px; }
+  .sec p { font-size: 17px; max-width: 52ch; }
+  .menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .hours { max-width: 760px; width: 100%; margin-inline: auto; padding: 28px; }
+  dialog.saint { width: min(860px, calc(100% - 64px)); max-height: calc(100% - 64px); }
+  .sheet img { height: 420px; }
+  .body { padding: 28px 34px 30px; gap: 18px; }
+  .body h2 { font-size: 38px; }
+  .body p { font-size: 17px; }
+  .parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 30px; align-items: start; }
+}
+</style>
+
+<style>@media (min-width: 900px){
+  .hcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .hcards button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:16px;transition:border-color .2s}
+  .hcards button:hover,.hcards button[aria-expanded="true"]{border-color:var(--accent)}
+  .hcards button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .hcards b{font:700 22px/1.1 var(--display)}
+  .hcards span{color:var(--muted);font-size:14px}
+  .hp{margin-top:18px;scroll-margin-top:90px}
+  .hp[hidden]{display:none}
+  .fpic{position:relative;min-height:460px}
+  .hp .box>.fpic>img:not(.fmed){width:100%;height:100%;min-height:460px;object-fit:cover;object-position:50% 40%;display:block}
+  .hp .fpic img.fmed{position:absolute;left:18px;bottom:18px;width:108px;height:108px;min-height:0;max-width:none;object-fit:contain;border-radius:50%;background:#0e0b0c;padding:6px;box-sizing:border-box;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+  .hp:not(.pc-medalla) .box>img{height:460px;min-height:0;max-height:460px;object-fit:cover;object-position:50% 40%}
+  .hp h2{text-align:left}
+  .pc-medalla .box{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;background:linear-gradient(to right,var(--surface) 55.55%,#0e0b0c 55.55%)}
+  .pc-medalla img{width:min(300px,78%);height:auto;min-height:0;aspect-ratio:1;object-fit:contain;justify-self:center;align-self:center;margin:0;padding:0;background:none}
+  .ini{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:4px 0;font-size:16px;line-height:1.5}
+  .ini dt{font-weight:700;color:var(--accent);white-space:nowrap}
+  .ini dd{margin:0;color:var(--muted)}
+  .fechas{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+  .fechas div{flex:1 1 180px;background:#181213;border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+  .fechas b{font:700 30px/1.05 var(--display);color:var(--accent)}
+  .fechas span{color:var(--muted);font-size:15px;line-height:1.4}
+}</style>
+<style>@media (min-width: 900px){.fechas b{font-family:var(--body);font-weight:600;letter-spacing:-.01em;font-size:28px}}</style>
+<style>@media (min-width: 900px){.zona{margin:18px auto 22px;max-width:460px;display:flex;flex-direction:column;gap:10px;text-align:left}.zona label{font:600 15px/1.3 var(--body);color:var(--fg)}.zona select{font:500 16px var(--body);padding:13px 14px;border-radius:12px;background:var(--bg);color:var(--fg);border:1px solid var(--line)}.zona select:focus-visible{outline:2px solid var(--accent)}.zona-out{margin:0;min-height:1.2em;color:var(--muted);font-size:16px;line-height:1.55}.zona-out ol{margin:0 0 10px;padding-left:22px}.zona-out li{margin:4px 0}.zona-out b{color:var(--fg)}.zona-out .zc{margin:8px 0 0}}</style>
+<style>/*destacar-todo*/
+@media (min-width: 900px) {
+  .pc-bar .sub a.todo { background: rgba(224,135,146,.12); border: 1px solid var(--accent); margin-bottom: 8px; flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; }
+  .pc-bar .sub a.todo::after { content: "→"; color: var(--accent); font: 600 20px/1 var(--body); }
+  .pc-bar .sub a.todo span { flex-basis: 100%; order: 3; }
+  .pc-bar .sub a.todo:hover { background: rgba(224,135,146,.22); }
+}
+</style>
+<style>body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<nav class="pc-only pc-bar" aria-label="Menú principal"><div class="in">
+  <a class="brand" href="#top"><img src="../vista-img/medalla.webp" alt="" width="40" height="40">Capilla Santo Cristo</a>
+  <ul>
+    <li class="dd"><a href="#historia" aria-haspopup="true">Historia <i aria-hidden="true">▾</i></a>
+      <div class="sub"><a href="#historia"><b>Un siglo de historia</b><span>Línea del tiempo</span></a><a href="#san-benito"><b>Quién fue San Benito</b><span>Vida, Regla y fiestas</span></a><a href="#vida"><b>Su vida</b><span>Nursia, Subiaco y Montecasino</span></a><a href="#muerte"><b>Su muerte</b><span>El Tránsito de San Benito</span></a><a href="#medalla"><b>La medalla</b><span>Qué significan sus letras</span></a><a href="#fiestas"><b>Fiestas</b><span>21 de marzo y 11 de julio</span></a></div></li>
+    <li class="dd"><a href="capilla.html?de=inicio" aria-haspopup="true">La capilla <i aria-hidden="true">▾</i></a>
+      <div class="sub"><a class="todo" href="capilla.html?de=inicio"><b>Toda la capilla</b><span>De la entrada al altar</span></a><a href="capilla.html?de=inicio#benditeros"><b>1. La entrada</b><span>Benditeros, puertas y primera piedra</span></a><a href="capilla.html?de=inicio#organo"><b>2. El órgano</b><span>Sobre la entrada, de 1927</span></a><a href="capilla.html?de=inicio#salve-regina"><b>3. Salve Regina</b><span>Tríptico en bronce, a la izquierda</span></a><a href="capilla.html?de=inicio#transito-de-san-benito"><b>4. Tránsito de San Benito</b><span>Tríptico en bronce, a la derecha</span></a><a href="capilla.html?de=inicio#virgen-con-san-benito"><b>5. La Virgen con San Benito</b><span>Relieve en piedra, a la izquierda</span></a><a href="capilla.html?de=inicio#sagrario"><b>6. El sagrario</b><span>Enfrente, a la derecha</span></a><a href="capilla.html?de=inicio#altar"><b>7. El altar</b><span>Cruz, relicario y Salmo 41</span></a></div></li>
+    <li class="dd"><a href="atrio.html?de=inicio" aria-haspopup="true">Atrio <i aria-hidden="true">▾</i></a>
+      <div class="sub"><a class="todo" href="atrio.html?de=inicio"><b>Todo el atrio</b><span>De la escalera a San Benito</span></a><a href="atrio.html?de=inicio#san-benito-atrio"><b>San Benito</b><span>Bronce, en el atrio</span></a><a href="atrio.html?de=inicio#anunciacion"><b>La Anunciación</b><span>Talla en madera de ciprés</span></a></div></li>
+    <li class="dd"><a href="santeria.html?de=inicio" aria-haspopup="true">Santería <i aria-hidden="true">▾</i></a>
+      <div class="sub"><a class="todo" href="santeria.html?de=inicio"><b>Toda la santería</b><span>Los seis santos y su historia</span></a><a href="santeria.html?de=inicio#san-mauro"><b>San Mauro</b><span>Primer tríptico</span></a><a href="santeria.html?de=inicio#santa-gertrudis"><b>Santa Gertrudis</b><span>Primer tríptico</span></a><a href="santeria.html?de=inicio#san-juan-bautista"><b>San Juan Bautista</b><span>Primer tríptico</span></a><a href="santeria.html?de=inicio#san-placido"><b>San Plácido</b><span>Segundo tríptico</span></a><a href="santeria.html?de=inicio#santo-domingo-de-silos"><b>Santo Domingo de Silos</b><span>Segundo tríptico</span></a><a href="santeria.html?de=inicio#san-francisco-de-asis"><b>San Francisco de Asís</b><span>Segundo tríptico</span></a></div></li>
+    <li class="dd"><a href="#horarios-pc" aria-haspopup="true">Visitá <i aria-hidden="true">▾</i></a>
+      <div class="sub"><a href="#horarios-pc"><b>Horarios</b><span>Misas, oficios y confesiones</span></a><a href="#visita"><b>Cómo llegar</b><span>Dirección y contacto</span></a></div></li>
+  </ul></div></nav>
+
+<section class="pc-only pc-hero" id="top"><img src="../vista-img/63ff5d4f52.webp" alt="Estatua de bronce de San Benito en el atrio de la capilla" width="800" height="732">
+  <div class="inn"><div class="txt"><h1>Capilla Santo Cristo</h1><p>Un siglo de historia, arte y oración. Conocé las obras de la capilla y sus horarios.</p>
+  <div class="btns"><a class="btn main" href="#obras">Ver las obras</a></div></div></div></section>
+<main>
+  <header>
+    <img class="logo" src="../vista-img/medalla.webp" alt="Medalla de San Benito" width="120" height="120">
+    <h1>Capilla Santo Cristo</h1>
+    <span class="rule" aria-hidden="true"></span>
+  </header>
+
+  <nav class="menu" aria-label="Secciones">
+    <a class="mi" href="santeria.html?de=inicio"><div><b>Santería</b><span class="d">Los santos de la librería y su historia</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a class="mi" href="capilla.html?de=inicio"><div><b>Capilla Santo Cristo</b><span class="d">Obras de la capilla y horarios de misa</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a class="mi" href="atrio.html?de=inicio"><div><b>Atrio</b><span class="d">Las obras de la entrada</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  </nav>
+
+  <section class="pc-only hist" id="historia" aria-labelledby="h-hist">
+  <h2 id="h-hist">Un siglo de historia</h2>
+  <ol class="time">
+    <li><span class="y">1914</span><span class="t">El monasterio benedictino de Buenos Aires se funda desde Santo Domingo de Silos, en Burgos.</span></li>
+    <li><span class="y">1920</span><span class="t">Se coloca la primera piedra del templo, el 5 de octubre.</span></li>
+    <li><span class="y">1926</span><span class="t">Se bendice el Tránsito de San Benito, tríptico en bronce de Carlos Porta.</span></li>
+    <li><span class="y">1927</span><span class="t">El monasterio encarga el órgano al organero Victorino González Lucas.</span></li>
+    <li><span class="y">1935</span><span class="t">Se construye el atrio y se coloca el San Benito de bronce, de Santiago Berna.</span></li>
+  </ol>
+  <div class="hcards" role="group" aria-label="Más sobre San Benito">
+    <button type="button" data-p="vida" aria-expanded="false"><b>Su vida</b><span>Nursia, Subiaco, Montecasino</span></button>
+    <button type="button" data-p="muerte" aria-expanded="false"><b>Su muerte</b><span>El Tránsito</span></button>
+    <button type="button" data-p="medalla" aria-expanded="false"><b>La medalla</b><span>Qué significan sus letras</span></button>
+    <button type="button" data-p="fiestas" aria-expanded="false"><b>Fiestas</b><span>21 de marzo y 11 de julio</span></button>
+  </div>
+  <div class="pc-benito hp" id="vida" hidden><div class="box"><div class="t"><h2>Su vida</h2>
+    <p>Benito nació hacia el año 480 en Nursia, Italia. Estudió en Roma y se apartó del mundo para vivir en soledad, hasta fijarse con sus discípulos en Subiaco. Más tarde se trasladó a Montecassino, donde construyó un monasterio y escribió la Regla de vida que aún hoy siguen los monjes que llevan su nombre.</p>
+    <p>Su Regla se suele resumir en <i>ora et labora</i>: reza y trabaja. Su ejemplo es el de una obediencia entera a Dios, en la imitación de Jesucristo. En 1964 el papa Pablo VI lo proclamó patrono de Europa.</p></div>
+    <img src="../vista-img/aa269158fc.webp" alt="Relieve de San Benito enseñando a San Plácido y a San Mauro" loading="lazy"></div></div>
+  <div class="pc-benito hp" id="muerte" hidden><div class="box"><div class="t"><h2>Su muerte</h2>
+    <p>Murió un 21 de marzo, hacia el año 547. Seis días antes mandó abrir su sepultura. Ya enfermo, se hizo llevar por sus discípulos al oratorio, recibió el Cuerpo y la Sangre del Señor y, sostenido por sus hermanos, permaneció de pie con las manos levantadas al cielo y exhaló el último suspiro murmurando una oración.</p>
+    <p>Ese mismo día, dos hermanos que estaban lejos uno del otro tuvieron la misma visión: un camino de tapices e innumerables lámparas que iba desde la celda del santo hasta el cielo. Un hombre vestido de claridad les dijo: «Este es el camino por donde Benito, el amado del Señor, subió al cielo». Su vida fue escrita por San Gregorio Magno algunos años después. Esa escena es la que muestra el tríptico del Tránsito en la capilla.</p>
+    <a href="capilla.html?de=inicio#transito-de-san-benito">Ver el Tránsito de San Benito</a></div>
+    <img src="../vista-img/34df245711.webp" alt="Tríptico en bronce del Tránsito de San Benito" loading="lazy"></div></div>
+  <div class="pc-benito hp pc-medalla" id="medalla" hidden><div class="box"><div class="t"><h2>La medalla de San Benito</h2>
+    <p>Tiene de un lado la imagen de la cruz y del otro la del santo. En los cuatro ángulos de la cruz están las letras C.S.P.B., que significan <i>Crux Sancti Patris Benedicti</i>: «Cruz del Santo Padre Benito». En la cruz y a su alrededor se leen otras iniciales:</p>
+    <dl class="ini">
+      <dt>C.S.S.M.L.</dt><dd><i>Crux Sancta Sit Mihi Lux</i> · La Santa Cruz sea mi luz</dd>
+      <dt>N.D.S.M.D.</dt><dd><i>Non Draco Sit Mihi Dux</i> · No sea el demonio mi guía</dd>
+      <dt>V.R.S.</dt><dd><i>Vade Retro, Satanas</i> · Retírate, Satanás</dd>
+      <dt>N.S.M.V.</dt><dd><i>Nunquam Suadeas Mihi Vana</i> · No me aconsejes vanidades</dd>
+      <dt>S.M.Q.L.</dt><dd><i>Sunt Mala Quae Libas</i> · Son malas las cosas que brindas</dd>
+      <dt>I.V.B.</dt><dd><i>Ipse Venena Bibas</i> · Bebe tú esos venenos</dd>
+    </dl>
+    <p>Alrededor de la imagen del santo se lee <i>Eius in obitu nostro praesentia muniamur</i>: «que en nuestra muerte nos reconforte su presencia».</p></div>
+    <img src="../vista-img/medalla.webp" alt="Medalla de San Benito" loading="lazy"></div></div>
+  <div class="pc-benito hp pc-fiestas" id="fiestas" hidden><div class="box"><div class="t"><h2>Fiestas de San Benito</h2>
+    <p>La fiesta de San Benito tiene dos fechas.</p>
+    <div class="fechas"><div><b>21 de marzo</b><span>El Tránsito: el día de su muerte, hacia el año 547.</span></div><div><b>11 de julio</b><span>Se recuerda el traslado de sus reliquias. Hoy es la fecha de su fiesta en el calendario de la Iglesia.</span></div></div>
+    <p>Misa en la capilla según el horario del día: lunes a sábados, 8 hs; domingos y festivos, 8:45 y 11:30 hs.</p></div>
+    <div class="fpic"><img src="../vista-img/558689805c.webp" alt="San Benito sentado sobre su pedestal en el atrio" loading="lazy"><img class="fmed" src="../vista-img/medalla.webp" alt="Medalla de San Benito" loading="lazy"></div></div></div></div>
+</section>
+  <div class="pc-only"><section class="hours wide" id="horarios-pc" aria-labelledby="h-hor-pc">
+    <h2 id="h-hor-pc">Horarios</h2>
+    <div>
+      <h3>Misas</h3>
+      <dl>
+        <dt>Lunes a sábados</dt><dd>8 hs</dd>
+        <dt>Domingos y festivos</dt><dd>8:45 y 11:30 hs</dd>
+        <dt>Los días 21 de cada mes</dt><dd>8 y 18 hs</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Oficios</h3>
+      <dl>
+        <dt>Laudes, lunes a sábados</dt><dd>7:40 hs</dd>
+        <dt>Laudes, domingos</dt><dd>8:30 hs</dd>
+        <dt>Tercia</dt><dd>Después de misa</dd>
+        <dt>Sexta, domingos</dt><dd>11:15 hs</dd>
+        <dt>Vísperas, primer viernes de cada mes</dt><dd>18 hs</dd>
+        <dt>Vísperas, los días 21</dt><dd>17:40 hs</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Confesiones</h3>
+      <p class="note">Turnos por mail.</p>
+    </div>
+    <a class="mail" href="mailto:capillasantocristo@gmail.com">capillasantocristo@gmail.com</a>
+  </section></div>
+  <section class="pc-only pc-benito" id="san-benito"><div class="box"><div class="t"><h2>Quién fue San Benito</h2>
+    <p>Benito nació hacia el año 480 en Nursia, Italia. Estudió en Roma y se apartó del mundo para vivir en soledad, hasta fijarse con sus discípulos en Subiaco. Más tarde se trasladó a Montecassino, donde construyó un monasterio y escribió la Regla de vida que aún hoy siguen los monjes que llevan su nombre. Se suele resumir en <i>ora et labora</i>: reza y trabaja.</p>
+    <p>Su vida fue escrita por San Gregorio Magno, y la escena de su muerte, de pie en el oratorio, es la que muestra el tríptico del Tránsito en la capilla. En 1964 el papa Pablo VI lo proclamó patrono de Europa. Su fiesta se celebra el 21 de marzo y el 11 de julio.</p>
+    <a href="capilla.html?de=inicio#transito-de-san-benito">Ver el Tránsito de San Benito</a></div>
+    <img src="../vista-img/41efd33f1f.webp" alt="Relieve central del Tránsito: San Benito de pie, con los brazos alzados" loading="lazy"></div></section>
+  <section class="pc-only pc-obras" id="obras"><h2 class="sec-h">Las obras de la capilla</h2><p class="sec-s">Tres piezas para empezar a recorrerla.</p>
+    <div class="obras3">
+      <a class="oc" href="capilla.html?de=inicio#transito-de-san-benito"><img src="../vista-img/34df245711.webp" alt="Tríptico en bronce del Tránsito de San Benito" loading="lazy"><div><b>Tránsito de San Benito</b><span>Tríptico en bronce de Carlos Porta, bendecido en 1926.</span></div></a>
+      <a class="oc" href="capilla.html?de=inicio#salve-regina"><img src="../vista-img/f9c345f23e.webp" alt="Tríptico en bronce Salve Regina" loading="lazy"><div><b>Salve Regina</b><span>Tríptico en bronce de Carlos Porta: la Virgen entronizada rodeada de santos.</span></div></a>
+      <a class="oc" href="capilla.html?de=inicio#virgen-con-san-benito"><img src="../vista-img/1ea131853d.webp" alt="Relieve de la Virgen con San Benito y Santa Escolástica" loading="lazy"><div><b>La Virgen con San Benito</b><span>Relieve en piedra reconstituida de Santiago Berna, hacia 1940.</span></div></a>
+    </div></section>
+  <section class="pc-only pc-mas" id="dentro"><h2 class="sec-h">Dentro de la capilla</h2><p class="sec-s">Tres lugares para mirar con calma.</p>
+    <div class="obras3">
+      <a class="oc" href="capilla.html?de=inicio#altar"><img src="../vista-img/17173081e0.webp" alt="Frente del altar con un relieve de la cena del cordero" loading="lazy"><div><b>El altar</b><span>La cruz con el relicario, el frente del altar, el sagrario y el relieve del Salmo 41.</span></div></a>
+      <a class="oc" href="capilla.html?de=inicio#benditeros"><img src="../vista-img/29280cd353.webp" alt="Puertas de madera de la capilla con inscripciones en latín" loading="lazy"><div><b>La entrada</b><span>Los benditeros, las puertas con sus inscripciones y la lápida de la primera piedra.</span></div></a>
+      <a class="oc" href="capilla.html?de=inicio#organo"><img src="../vista-img/d5183da6f4.webp" alt="El órgano de la capilla, con su caja de madera y los tubos a la vista" loading="lazy"><div><b>El órgano</b><span>Encargado en 1927 al organero Victorino González Lucas.</span></div></a>
+    </div></section>
+  <section class="pc-only pc-atrio" id="atrio"><div class="box"><img src="../vista-img/558689805c.webp" alt="San Benito sentado sobre su pedestal" loading="lazy"><div class="t"><h2>El atrio</h2><p>La entrada a la capilla está presidida por San Benito, una figura de bronce de Santiago Berna colocada en 1935, cuando se construyó el atrio. Está pintada de negro salvo el pie, dorado de tanto tocarlo.</p><a href="atrio.html?de=inicio">Ver el atrio</a></div></div></section>
+  <section class="pc-only pc-oficios" id="oficios"><h2 class="sec-h">Las horas del día</h2><p class="sec-s">Los monjes rezan a lo largo del día la Liturgia de las Horas, con salmos y cantos. Estos son los momentos que figuran en los horarios.</p>
+    <div class="of4">
+      <div class="of"><b>Laudes</b><i>Mañana</i><span>La alabanza con la que empieza el día.</span></div>
+      <div class="of"><b>Tercia</b><i>Media mañana</i><span>Una oración breve después de la misa.</span></div>
+      <div class="of"><b>Sexta</b><i>Mediodía</i><span>La pausa de oración en la mitad del día.</span></div>
+      <div class="of"><b>Vísperas</b><i>Atardecer</i><span>La oración con la que se cierra la jornada.</span></div>
+    </div>
+    <div class="d21"><b>Los días 21 de cada mes</b><span>Además de la misa de las 8 hs, hay misa a las 18 hs y Vísperas a las 17:40 hs.</span></div></section>
+  <section class="pc-only pc-visita" id="visita"><h2>Cómo llegar</h2><p><b>Villanueva 929, Palermo, Buenos Aires</b></p><div class="zona"><label for="zona-sel">¿Desde dónde venís? Elegí tu zona</label><select id="zona-sel"><option value="">Elegir zona…</option><option value="caba">Ciudad de Buenos Aires</option><option value="norte">Zona Norte</option><option value="sur">Zona Sur</option><option value="oeste">Zona Oeste</option></select><p id="zona-out" class="zona-out" aria-live="polite"></p></div><p>Para turnos de confesión, escribí a <a href="mailto:capillasantocristo@gmail.com" style="color:var(--accent)">capillasantocristo@gmail.com</a></p></section>
+  <div class="social">
+    <a class="ig" href="https://www.instagram.com/sanbenitosanteria" target="_blank" rel="noopener" aria-label="Instagram de San Benito Santería">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>
+    </a>
+  </div>
+<footer class="pc-only pc-foot"><img src="../vista-img/medalla.webp" alt="" width="56" height="56"><p><b>Capilla Santo Cristo</b></p><p>Sin cookies, sin publicidad y sin seguimiento de visitantes.</p><p><a href="mailto:capillasantocristo@gmail.com">capillasantocristo@gmail.com</a></p></footer>
+</main>
+<script>/*proteccion liviana*/(function(){var d=document;function n(e){if(e.target&&(e.target.tagName==='IMG'||e.target.closest&&e.target.closest('img,picture,dialog'))){e.preventDefault();}}
+d.addEventListener('contextmenu',n);d.addEventListener('dragstart',n);})();</script>
+<style>img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}</style>
+<script>/*marcas-laterales*/(function(){var h=document.querySelector('.pc-hero');if(!h){return;}var d=document.documentElement;function f(){var b=h.getBoundingClientRect().bottom,H=window.innerHeight;d.style.setProperty('--wm',Math.max(H*0.5,b+200)+'px');d.style.setProperty('--wm2',Math.max(H*0.5,b+310)+'px');}f();window.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',f);})();</script>
+<script>/*menu-tactil*/(function(){var dd=[].slice.call(document.querySelectorAll(".pc-bar .dd"));if(!dd.length){return;}
+var tipo="mouse";
+document.addEventListener("pointerdown",function(e){tipo=e.pointerType||"mouse";},true);
+function cerrar(except){dd.forEach(function(d){if(d!==except){d.classList.remove("open");}});}
+dd.forEach(function(d){var a=d.querySelector(":scope > a");
+ a.addEventListener("click",function(e){
+  if(tipo!=="mouse"&&!d.classList.contains("open")){e.preventDefault();cerrar(d);d.classList.add("open");}
+ });});
+document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest(".pc-bar .dd")){cerrar(null);}});
+})();</script>
+<script>/*historia-paneles*/(function(){var bs=[].slice.call(document.querySelectorAll(".hcards button"));if(!bs.length){return;}
+function show(id,go){var any=false;bs.forEach(function(b){var on=b.getAttribute("data-p")===id;var p=document.getElementById(b.getAttribute("data-p"));if(p){p.hidden=!on;}b.setAttribute("aria-expanded",on?"true":"false");if(on){any=true;}});
+if(any&&go){var t=document.getElementById(id);if(t){t.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}}}
+bs.forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-p");show(b.getAttribute("aria-expanded")==="true"?"":id,false);});});
+function fromHash(){var id=(location.hash||"").slice(1);if(bs.some(function(b){return b.getAttribute("data-p")===id;})){show(id,true);}}
+window.addEventListener("hashchange",fromHash);fromHash();})();</script>
+<script>/*zona*/(function(){var sel=document.getElementById("zona-sel"),out=document.getElementById("zona-out");if(!sel){return;}
+var C="<p class=\"zc\"><b>Colectivos:</b> las líneas 15, 29, 42, 59, 60 y 118 paran en Av. Luis María Campos y Lacroze, a pocos minutos a pie.</p>";
+var Z={caba:"<ol><li>Subte línea D, dirección Congreso de Tucumán, hasta <b>Olleros</b> (o <b>Ministro Carranza</b>).</li><li>Desde Retiro o Constitución: subte C hasta Diagonal Norte y combinar con la D.</li><li>Caminar unos 8 a 10 minutos hasta Villanueva 929.</li></ol>"+C,
+norte:"<ol><li>Tren Mitre hasta la estación <b>Ministro Carranza</b>.</li><li>Caminar unos 10 minutos hasta Villanueva 929.</li></ol><p class=\"zc\">Otra opción: llegar a Retiro y seguir como desde la Ciudad.</p>"+C,
+sur:"<ol><li>Tren Roca hasta Constitución.</li><li>Subte C hasta Diagonal Norte y combinar con la D, dirección Congreso de Tucumán.</li><li>Bajar en <b>Olleros</b> y caminar unos 8 minutos hasta Villanueva 929.</li></ol>"+C,
+oeste:"<ol><li>Tren Sarmiento hasta Once.</li><li>Subte H hasta Santa Fe–Carlos Jáuregui y combinar con la D (el trasbordo se hace a pie, por escaleras).</li><li>Subte D, dirección Congreso de Tucumán, hasta <b>Olleros</b>, y caminar unos 8 minutos hasta Villanueva 929.</li></ol>"+C};
+var N="<p class=\"zc\">Guía orientativa, revisada el 28/11/2026. Los recorridos y servicios pueden cambiar: verificá antes de viajar.</p>";
+sel.addEventListener("change",function(){out.innerHTML=Z[sel.value]?Z[sel.value]+N:"";});})();</script>
+</body>
+</html>
